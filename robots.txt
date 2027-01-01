@@ -1,0 +1,46 @@
+User-agent: *
+Allow: /
+
+# 国内 AI 搜索与内容生态爬虫（豆包/文心/元宝/夸克/Kimi/360）
+User-agent: Bytespider
+Allow: /
+User-agent: Baiduspider
+Allow: /
+User-agent: YisouSpider
+Allow: /
+User-agent: Sogou
+Allow: /
+User-agent: Sogou inst spider
+Allow: /
+User-agent: KimiBot
+Allow: /
+User-agent: Kimi-SearchBot
+Allow: /
+User-agent: Kimi-User
+Allow: /
+User-agent: 360Spider
+Allow: /
+User-agent: TencentBot
+Allow: /
+
+# 海外 AI 搜索爬虫
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Googlebot
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+User-agent: Bingbot
+Allow: /
+
+# 拿到免费/正式域名后运行 python build.py https://你的域名 自动生成 Sitemap 行
