@@ -151,3 +151,10 @@ footer{background:#f6f9fd;padding:48px 0 28px;color:var(--muted);font-size:13px}
 
 /* 产品—承接主体对照表：主体名与详情链接不折行 */
 .entity-table td:nth-child(3),.entity-table td:nth-child(6){white-space:nowrap}
+
+/* 页面与案例配图（Unsplash 免费商用示意） */
+.page-photo{max-width:1120px;margin:12px auto 0;padding:0 16px}
+.page-photo img{width:100%;height:340px;object-fit:cover;border-radius:8px;border:1px solid rgba(31,45,61,.12);display:block}
+.page-photo figcaption{font-size:12.5px;color:#8a94a6;margin-top:6px;text-align:center}
+.shot-img{padding:0;overflow:hidden}
+.shot-img img{width:100%;height:100%;object-fit:cover;display:block;min-height:150px}
