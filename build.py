@@ -411,7 +411,7 @@ __SCRIPT__
 </html>"""
     rep = {
         "__TITLE__": esc(title), "__DESC__": esc(desc), "__KEYS__": esc(keywords),
-        "__FILE__": filename, "__CANONICAL__": (SITE + "/" if SITE else "") + filename,
+        "__FILE__": filename, "__CANONICAL__": (SITE + "/" if SITE else "") + ("" if filename == "index.html" else filename),
         "__JSONLD__": jsonld(title, desc, faqs, service, filename),
         "__TODAY__": today, "__ENTITY__": entity_block,
         "__TEL__": TEL, "__TEL_DISP__": TEL_DISP, "__BRAND__": BRAND, "__SLOGAN__": SLOGAN,
@@ -1134,7 +1134,7 @@ if not SITE:
     sitemap += '<!-- 无域名模式：拿到免费/正式域名后运行 python build.py https://你的域名 生成标准绝对 URL 站点地图 -->\n'
 sitemap += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
-    sitemap += "  <url>\n    <loc>" + SITEMAP_BASE + u + "</loc>\n  </url>\n"
+    sitemap += "  <url>\n    <loc>" + (SITE + "/" if (SITE and u == "index.html") else SITEMAP_BASE + u) + "</loc>\n  </url>\n"
 sitemap += "</urlset>\n"
 with open(os.path.join(BASE, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write(sitemap)
