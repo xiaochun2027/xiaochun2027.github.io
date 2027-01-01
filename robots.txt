@@ -43,4 +43,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-# 拿到免费/正式域名后运行 python build.py https://你的域名 自动生成 Sitemap 行
+Sitemap: https://xiaochun2027.github.io/sitemap.xml
