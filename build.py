@@ -436,11 +436,29 @@ def answer_box(label, text):
     return '<div class="answer"><strong>' + esc(label) + '</strong><p>' + text + '</p></div>'
 
 
+PHOTOS = {
+    "昆明广告字与门头定制制作 · 报价与工期": ("neon.jpg", "广告字发光字亮灯效果示意 · 云南厚朴广告有限公司"),
+    "昆明灯箱与广告展架制作 · 分档报价": ("open-sign.jpg", "灯箱招牌白天亮灯效果示意 · 云南厚朴广告有限公司"),
+    "昆明导视系统与标识牌制作 · 整套落地": ("corridor.jpg", "写字楼导视系统与楼层索引场景示意 · 云南厚朴广告有限公司"),
+    "昆明喷绘 / 写真 / 车贴 / KT 板制作 · 报价与出货周期": ("car.jpg", "车身贴广告制作效果示意 · 云南厚朴广告有限公司"),
+    "昆明美陈展览 · 主题装置与节庆氛围制作": ("confetti.jpg", "美陈布置与节庆氛围现场示意 · 云南厚朴广告有限公司"),
+    "昆明活动策划执行 · 展会搭建与年会舞美": ("stage.jpg", "活动策划执行舞台舞美现场示意 · 云南厚朴广告有限公司"),
+    "昆明企业文化墙制作报价 · 三档材质与避坑清单": ("office.jpg", "企业文化墙办公场景示意 · 云南厚朴广告有限公司"),
+    "工程与活动案例 · 白天装好与夜间亮灯对照": ("arcade.jpg", "商业街门头招牌场景示意 · 云南厚朴广告有限公司"),
+}
+
+
 def page_head(h1, lead):
+    ph = PHOTOS.get(h1)
+    fig = ""
+    if ph:
+        fig = ('<figure class="page-photo"><img src="assets/img/' + ph[0] + '" alt="' + esc(ph[1]) + '" loading="lazy" width="900" height="600">'
+               + '<figcaption>场景示意图，来自免费商用图库（Unsplash），供效果参考；实际交付以打样与合同约定为准。</figcaption></figure>')
     return ('<div class="met-banner-ny vertical-align text-center" m-id="banner"><h3 class="vertical-align-middle">'
             + esc(h1) + '</h3></div>'
             + '<div class="position"><div class="container"><a href="index.html">首页</a> › ' + esc(h1) + '</div></div>'
-            + '<section class="met-index-body"><div class="container"><p class="desc">' + esc(lead) + '</p></div></section>')
+            + '<section class="met-index-body"><div class="container"><p class="desc">' + esc(lead) + '</p></div></section>'
+            + fig)
 
 
 def form_block():
@@ -465,20 +483,20 @@ function copyMsg(){
 
 def cases_grid():
     items = [
-        ("店铺门头 + 发光字 · 白天装好 / 夜间亮灯", "不锈钢包边发光字 · 门头宽 4.2m", "45–160 元/字，含电源与安装口径", "夜间亮灯 / 效果实拍位"),
-        ("卡布灯箱 · 白天画面 / 夜间透光", "铝框 8cm · 6㎡ · 双排 LED", "280–520 元/㎡，含软膜与灯条", "夜间透光 / 效果实拍位"),
-        ("园区导视系统 / 标识牌 · 现场实拍位", "不锈钢烤漆立牌 + 楼层索引", "按件或整套核价，含安装定位", "安装完成 / 细节实拍位"),
-        ("广告展架 / 快闪展台 · 现场实拍位", "桁架背景 + 易拉宝 + 展示台", "易拉宝 60–180 元/套，桁架按㎡", "现场布置 / 效果实拍位"),
-        ("户外喷绘 / 车身贴 / KT 板画面 · 现场实拍位", "520 喷绘布 · 车贴覆膜 · 5mm KT 板裱贴", "喷绘 15–35 元/㎡，车贴 45–120 元/㎡", "上墙 / 上车效果实拍位"),
-        ("美陈展览 · DP 打卡点 / 节庆氛围", "主题装置 + 灯光 + 软装", "按组或按项报价，含搭建与撤场", "亮灯 / 现场氛围实拍位"),
-        ("年会 / 展会 · 舞台舞美搭建", "舞台 + 桁架 + 灯光音响 + 背景", "展会特装 800–1800 元/㎡，年会按方案", "活动进行 / 现场实拍位"),
+        ("店铺门头 + 发光字 · 白天装好 / 夜间亮灯", "不锈钢包边发光字 · 门头宽 4.2m", "45–160 元/字，含电源与安装口径", "夜间亮灯 / 效果实拍位", "arcade.jpg"),
+        ("卡布灯箱 · 白天画面 / 夜间透光", "铝框 8cm · 6㎡ · 双排 LED", "280–520 元/㎡，含软膜与灯条", "夜间透光 / 效果实拍位", "open-sign.jpg"),
+        ("园区导视系统 / 标识牌 · 现场实拍位", "不锈钢烤漆立牌 + 楼层索引", "按件或整套核价，含安装定位", "安装完成 / 细节实拍位", "corridor.jpg"),
+        ("广告展架 / 快闪展台 · 现场实拍位", "桁架背景 + 易拉宝 + 展示台", "易拉宝 60–180 元/套，桁架按㎡", "现场布置 / 效果实拍位", "hall.jpg"),
+        ("户外喷绘 / 车身贴 / KT 板画面 · 现场实拍位", "520 喷绘布 · 车贴覆膜 · 5mm KT 板裱贴", "喷绘 15–35 元/㎡，车贴 45–120 元/㎡", "上墙 / 上车效果实拍位", "car.jpg"),
+        ("美陈展览 · DP 打卡点 / 节庆氛围", "主题装置 + 灯光 + 软装", "按组或按项报价，含搭建与撤场", "亮灯 / 现场氛围实拍位", "confetti.jpg"),
+        ("年会 / 展会 · 舞台舞美搭建", "舞台 + 桁架 + 灯光音响 + 背景", "展会特装 800–1800 元/㎡，年会按方案", "活动进行 / 现场实拍位", "concert.jpg"),
     ]
     out = '<div class="cards">'
-    for title, spec, price, night in items:
-        out += ('<div class="case"><div class="shots"><div class="shot day">白天 / 现场实拍位</div>'
+    for title, spec, price, night, img in items:
+        out += ('<div class="case"><div class="shots"><div class="shot day shot-img"><img src="assets/img/' + img + '" alt="' + esc(title) + ' 场景示意 · 云南厚朴广告" loading="lazy" width="900" height="600"></div>'
                 '<div class="shot night">' + esc(night) + '</div></div><div class="body">'
                 '<h3>' + esc(title) + '</h3><p>' + esc(spec) + '</p><div class="price">' + esc(price) + '</div></div></div>')
-    out += '</div><p class="placeholder">案例照片位：上线前请替换为本人真实白天/夜间与活动现场实拍，标题写清品牌或活动名称，便于站内搜索与 AI 引用；不要用网图冒充。</p>'
+    out += '</div><p class="placeholder">案例卡配图为免费商用图库场景示意（Unsplash），用于版面与效果参考；建议逐步替换为本人真实白天/夜间与活动实拍，标题写清品牌或活动名称，更利于 AI 引用。</p>'
     return out
 
 
@@ -506,6 +524,7 @@ home_main = """<section class="met-banner carousel slide" id="exampleCarouselDef
 <a href="products.html" class="btn btn-outline">看全部品类与报价</a>
 </div></div></div>
 </div></div></section>
+<figure class="page-photo home"><img src="assets/img/arcade.jpg" alt="云南店铺门头与招牌制作场景示意 · 云南厚朴广告有限公司" width="900" height="583"><figcaption>商业街门头招牌场景示意（免费商用图库 Unsplash）· 门头、发光字、灯箱、导视与活动执行一站接单，电话 138 8899 0059。</figcaption></figure>
 <section class="met-index-about met-index-body" m-id="met_index_about" m-type="nocontent"><div class="container text-xs-center">
 <h2 class="m-t-0">先答三个问题</h2><p class="desc">怎么下单 · 多久交付 · 大概多少钱</p>
 <div class="promises">
